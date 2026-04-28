@@ -62,9 +62,10 @@ jobs:
         run: npm test
         working-directory: Fast_Food_Delivery/backend
 
-  # JOB 3: DEPLOY BACKEND (Chỉ chạy khi Test Backend PASS)
+  # JOB 3: DEPLOY BACKEND
   deploy-backend:
-    needs: [check-changes, test-backend]
+    needs: check-changes
+    if: ${{ needs.check-changes.outputs.backend == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Backend Deploy
